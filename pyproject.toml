@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hookon"
+version = "0.1.0"
+description = "Tier-2 reconciliation client for Hookon. Call hookon.ack(event.id) in your webhook handler."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Hookon", email = "support@hookon.dev" }]
+keywords = ["webhook", "reconciliation", "monitoring", "stripe", "github", "shopify"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://hookon.dev"
+Documentation = "https://hookon.dev/docs/sdk/python"
+Source = "https://github.com/hookondev/sdk-python"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hookon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
